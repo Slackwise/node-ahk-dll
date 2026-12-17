@@ -1,0 +1,17 @@
+{
+  "name": "ahk-dll-js",
+  "version": "1.0.0",
+  "description": "Zero-parsing AutoHotkey.dll (AutoHotkey_H v2) wrapper for Node.js using Koffi",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "dependencies": {
+    "koffi": "^2.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
