@@ -91,6 +91,11 @@ const setCallbackPtr = ahk.func('__cdecl', 'ahkFunction', 'intptr_t', ['str16', 
 setCallbackPtr('_SetCallback', nativeCallback);
 
 export const AHK = {
+  // Bind any exported function using its Koffi return and argument types.
+  bind(name, returnType, argumentTypes) {
+    return ahk.func('__cdecl', name, returnType, argumentTypes);
+  },
+
   // Raw execution fallback
   exec(code) {
     return ahkExec(code);

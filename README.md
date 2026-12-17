@@ -5,9 +5,9 @@ from Node.js. It uses [Koffi](https://koffi.dev/) for native FFI and provides
 both direct DLL calls and convenience methods for common AutoHotkey actions.
 
 The package is intended for Windows. On Windows, its install script downloads
-the DLL for the current process architecture from the AutoHotkey_H `v2`
-GitHub repository. The download currently tracks that repository's `master`
-branch; it is not pinned to a release or verified by checksum.
+the DLL for the current process architecture from the AutoHotkey_H `ahkdll-v2-release` GitHub repository. The download currently
+tracks that repository's `master` branch; it is not pinned to a commit or
+verified by checksum.
 
 ## Requirements
 
@@ -74,6 +74,7 @@ user session; test scripts carefully.
 
 | Method | Behavior |
 | --- | --- |
+| `AHK.bind(name, returnType, argumentTypes)` | Bind any exported DLL function with its Koffi C return type and argument types; returns the native callable. |
 | `AHK.exec(code)` | Execute raw AutoHotkey code using the DLL's `ahkExec`; returns its native result. |
 | `AHK.call(name, p1?, p2?, p3?, p4?, p5?)` | Call a DLL-exposed AutoHotkey function by name; arguments are converted to strings and the function result is returned. |
 | `AHK.post(name, p1?, p2?, p3?, p4?, p5?)` | Post a call to a DLL-exposed function; returns the native status. |
@@ -94,6 +95,26 @@ user session; test scripts carefully.
 Window titles use AutoHotkey's title matching behavior. The convenience methods
 mostly return `undefined`; only methods documented above as returning a value
 provide a JavaScript result.
+
+### Binding other DLL exports
+
+`AHK.bind()` is the low-level escape hatch for DLL exports that do not have a
+dedicated convenience method. It uses Koffi's C type names and the DLL's
+`__cdecl` calling convention:
+
+```js
+const pause = AHK.bind('ahkPause', 'int', ['str16']);
+const isPaused = pause('');
+
+const reload = AHK.bind('ahkReload', 'int', ['int']);
+reload(1000);
+```
+
+The function signature, pointer types, argument lifetimes, and return-value
+interpretation must match the specific DLL build. Incorrect native signatures
+can crash the Node.js process. This API makes the DLL's exported functions
+available without maintaining a version-specific JavaScript wrapper for each
+one; it does not make every export safe or portable across DLL builds.
 
 ## Limitations
 

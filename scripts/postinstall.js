@@ -20,7 +20,7 @@ if (fs.existsSync(dllPath)) {
 fs.mkdirSync(binDir, { recursive: true });
 
 const archFolder = process.arch === 'ia32' ? 'Win32w' : 'x64w';
-const DLL_URL = process.env.AHK_DLL_URL || `https://raw.githubusercontent.com/HotKeyIt/v2/master/${archFolder}/AutoHotkey.dll`;
+const DLL_URL = process.env.AHK_DLL_URL || `https://raw.githubusercontent.com/HotKeyIt/ahkdll-v2-release/master/${archFolder}/AutoHotkey.dll`;
 
 console.log(`[node-ahk-dll] Downloading AutoHotkey.dll (${archFolder}) from ${DLL_URL}...`);
 
