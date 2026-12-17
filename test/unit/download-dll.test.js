@@ -10,7 +10,7 @@ import { downloadDll, getBuild } from '../../scripts/download-dll.js';
 test('selects pinned builds and rejects unsupported architectures', () => {
   for (const [arch, folder] of [['x64', 'x64w'], ['ia32', 'Win32w']]) {
     const build = getBuild(arch);
-    assert.match(build.url, new RegExp(`/3eb870c10f62fd952c9febaae259699eab4a5cfe/${folder}/AutoHotkey\\.dll$`));
+    assert.equal(build.url, `https://raw.githubusercontent.com/Slackwise/ahkdll-v2-release/3eb870c10f62fd952c9febaae259699eab4a5cfe/${folder}/AutoHotkey.dll`);
     assert.match(build.sha256, /^[0-9a-f]{64}$/);
   }
   assert.throws(() => getBuild('arm64'), /Unsupported architecture/);

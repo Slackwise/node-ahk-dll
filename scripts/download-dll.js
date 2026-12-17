@@ -21,7 +21,7 @@ export function getBuild(arch) {
   if (!build) throw new Error(`Unsupported architecture: ${arch}`);
   return {
     ...build,
-    url: `https://raw.githubusercontent.com/HotKeyIt/ahkdll-v2-release/${revision}/${build.folder}/AutoHotkey.dll`,
+    url: `https://raw.githubusercontent.com/Slackwise/ahkdll-v2-release/${revision}/${build.folder}/AutoHotkey.dll`,
   };
 }
 

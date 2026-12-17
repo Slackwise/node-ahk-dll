@@ -11,8 +11,8 @@ from Node.js. It uses [Koffi](https://koffi.dev/) for native FFI and provides
 both direct DLL calls and convenience methods for common AutoHotkey actions.
 
 The package is intended for Windows. On Windows, its install script downloads
-the DLL for the current process architecture from the AutoHotkey_H
-`ahkdll-v2-release` GitHub repository at commit
+the DLL for the current process architecture from the
+[Slackwise fork of AutoHotkey_H's release repository](https://github.com/Slackwise/ahkdll-v2-release) at commit
 `3eb870c10f62fd952c9febaae259699eab4a5cfe`. Downloads are checked against
 the following pinned SHA-256 values before installation:
 
@@ -43,9 +43,10 @@ the AutoHotkey engine immediately.
 npm install node-ahk-dll
 ```
 
-On Windows, the `postinstall` script downloads `AutoHotkey.dll` into the
-package's `bin/` directory if it is not already present. If the download
-fails, installation now fails rather than reporting a usable installation.
+The npm package does not bundle `AutoHotkey.dll`. On Windows, the `postinstall`
+script downloads it into the package's `bin/` directory if it is not already
+present. If the download fails, installation fails rather than reporting a
+usable installation.
 To provide your own DLL, install without lifecycle scripts and set the
 environment variable before starting Node:
 

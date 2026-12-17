@@ -15,7 +15,6 @@
     "node-ahk-dll-tasks": "scripts/install-vscode-tasks.js"
   },
   "files": [
-    "bin/",
     "scripts/postinstall.js",
     "scripts/download-dll.js",
     "scripts/install-vscode-tasks.js",
