@@ -126,6 +126,47 @@ can crash the Node.js process. This API makes the DLL's exported functions
 available without maintaining a version-specific JavaScript wrapper for each
 one; it does not make every export safe or portable across DLL builds.
 
+### AHK language convenience wrappers
+
+For common operations implemented by AutoHotkey rather than exported DLL
+functions, import the optional `AHKScript` namespace:
+
+```js
+import { AHKScript } from 'node-ahk-dll';
+
+AHKScript.clipboard.set('Copied by Node.js');
+const text = AHKScript.clipboard.get();
+
+AHKScript.file.append('C:\\temp\\node-ahk.log', 'done\n');
+AHKScript.process.run('notepad.exe');
+AHKScript.registry.write(
+  'HKCU\\Software\\Example',
+  'Enabled',
+  '1',
+  'REG_SZ'
+);
+```
+
+`AHKScript` is a compatibility convenience layer. Every operation is executed
+through a short AutoHotkey script and is therefore distinct from a direct DLL
+export call such as `AHK.bind()`. The namespace includes:
+
+- Clipboard text operations
+- File read, write, append, move, copy, delete, and existence checks
+- Process launch and wait operations
+- Registry read, write, and delete operations
+- Message and input dialogs
+- Window listing, text, position, and always-on-top operations
+- Control send and click operations
+- Pixel search, image search, and mouse position operations
+- Text replacement and search
+- Sleep and environment variable operations
+- COM object member calls
+- Downloads
+
+Use `AHK.exec()` for the full AutoHotkey language when an operation is not
+covered by `AHKScript`.
+
 ## Limitations
 
 - This package currently targets Windows x64 and 32-bit x86 only.

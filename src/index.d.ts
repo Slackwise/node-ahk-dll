@@ -50,3 +50,65 @@ export interface AHK {
 }
 
 export const AHK: AHK;
+
+export interface AHKScript {
+  clipboard: {
+    get(): string;
+    set(text: string): void;
+    all(): string;
+  };
+  file: {
+    read(fileName: string, encoding?: string): string;
+    write(fileName: string, text: string, encoding?: string): void;
+    append(fileName: string, text: string, encoding?: string): void;
+    move(source: string, destination: string, overwrite?: boolean): void;
+    copy(source: string, destination: string, overwrite?: boolean): void;
+    delete(fileName: string): void;
+    exists(fileName: string): boolean;
+  };
+  process: {
+    run(target: string, args?: string, workingDir?: string): void;
+    runWait(target: string, args?: string, workingDir?: string, options?: string): void;
+    close(criteria: string): void;
+    wait(criteria: string, timeout?: string): void;
+  };
+  registry: {
+    read(keyName: string, valueName?: string): string;
+    write(keyName: string, valueName: string, value: unknown, valueType?: string): void;
+    delete(keyName: string, valueName?: string): void;
+  };
+  dialog: {
+    msgBox(text?: string, title?: string, options?: string): string;
+    inputBox(prompt?: string, title?: string, options?: string, defaultText?: string): string;
+  };
+  window: {
+    getList(titleCriteria?: string): string;
+    getText(titleCriteria?: string): string;
+    getPos(titleCriteria?: string): string;
+    setAlwaysOnTop(titleCriteria: string, enabled?: boolean): void;
+  };
+  control: {
+    send(control: string, keys: string, titleCriteria?: string): void;
+    click(control: string, titleCriteria?: string, options?: string): void;
+  };
+  screen: {
+    pixelSearch(x1: number, y1: number, x2: number, y2: number, color: string): [number, number] | null;
+    imageSearch(imageFile: string, x1?: number, y1?: number, x2?: number | "*", y2?: number | "*"): [number, number] | null;
+    mouseGetPos(): [number, number];
+  };
+  text: {
+    replace(text: string, search: string, replacement: string): string;
+    find(text: string, search: string, startingPosition?: number): number;
+  };
+  system: {
+    sleep(milliseconds: number): void;
+    envGet(name: string): string;
+    envSet(name: string, value: string): void;
+  };
+  com: {
+    call(progId: string, member: string, args?: unknown[]): string;
+  };
+  download(url: string, destination: string): void;
+}
+
+export const AHKScript: AHKScript;
