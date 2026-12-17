@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "node-ahk-dll: Unit tests",
+      "type": "npm",
+      "script": "test:unit",
+      "path": "${workspaceFolder}",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "node-ahk-dll: Windows runtime tests",
+      "type": "npm",
+      "script": "test:runtime",
+      "path": "${workspaceFolder}",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "node-ahk-dll: Syntax and package checks",
+      "type": "npm",
+      "script": "check",
+      "path": "${workspaceFolder}",
+      "problemMatcher": []
+    }
+  ]
+}

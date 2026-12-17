@@ -167,6 +167,39 @@ export call such as `AHK.bind()`. The namespace includes:
 Use `AHK.exec()` for the full AutoHotkey language when an operation is not
 covered by `ScriptedUtilities`.
 
+## Testing
+
+Run all unit tests:
+
+```sh
+npm test
+```
+
+Run only unit tests or native Windows smoke tests:
+
+```sh
+npm run test:unit
+AHK_DLL_PATH=C:\path\to\AutoHotkey.dll npm run test:runtime
+```
+
+On Windows, set `AHK_DLL_PATH` to a compatible DLL before native runtime tests.
+Runtime tests remain skipped on unsupported hosts or when the DLL path is not
+set.
+
+### VS Code tasks
+
+This repository includes VS Code tasks for unit tests, native runtime tests, and
+syntax/package checks. Users installing the npm package can add the same tasks
+to their VS Code workspace:
+
+```sh
+npx node-ahk-dll-tasks
+```
+
+The command creates `.vscode/tasks.json`, or merges the tasks into an existing
+file without replacing unrelated tasks. The installed task templates run tests
+from `node_modules/node-ahk-dll`.
+
 ## Limitations
 
 - This package currently targets Windows x64 and 32-bit x86 only.

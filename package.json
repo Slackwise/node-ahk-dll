@@ -11,9 +11,15 @@
       "import": "./src/index.js"
     }
   },
+  "bin": {
+    "node-ahk-dll-tasks": "scripts/install-vscode-tasks.js"
+  },
   "files": [
     "bin/",
     "scripts/postinstall.js",
+    "scripts/install-vscode-tasks.js",
+    "test/",
+    "templates/",
     "src/"
   ],
   "keywords": [
@@ -25,7 +31,11 @@
     "windows"
   ],
   "scripts": {
-    "postinstall": "node scripts/postinstall.js"
+    "postinstall": "node scripts/postinstall.js",
+    "test": "node --test test/unit/*.test.js",
+    "test:unit": "node --test test/unit/*.test.js",
+    "test:runtime": "node --test test/runtime/*.test.js",
+    "check": "node --check src/index.js && node --check src/scripted-utilities.js && node --check scripts/postinstall.js && npm test"
   },
   "dependencies": {
     "koffi": "^2.9.0"

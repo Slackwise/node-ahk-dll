@@ -24,3 +24,5 @@
   `npm pack --dry-run --json`.
 - For JavaScript changes, run `node --check` on the changed file. Runtime tests
   require a supported Windows host and a compatible AutoHotkey.dll.
+- Use `npm test` for unit tests and `npm run test:runtime` for optional native
+  Windows smoke tests. VS Code tasks are in `.vscode/tasks.json`.
