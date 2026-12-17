@@ -1,5 +1,8 @@
 # Repository guide
 
+The project is independent and has no affiliation with AutoHotkey, AutoHotkey_H,
+or the authors of `AutoHotkey.dll`.
+
 ## Project shape
 
 - This is an ES-module Node.js package. The public entry point is `src/index.js`.

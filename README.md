@@ -1,5 +1,11 @@
 # node-ahk-dll
 
+> [!NOTE]
+> This project is independent and is not affiliated with, endorsed by, or
+> sponsored by AutoHotkey or the authors of AutoHotkey_H and
+> `AutoHotkey.dll`. AutoHotkey and AutoHotkey_H names and trademarks belong to
+> their respective owners.
+
 `node-ahk-dll` is an ES module for calling AutoHotkey_H v2's `AutoHotkey.dll`
 from Node.js. It uses [Koffi](https://koffi.dev/) for native FFI and provides
 both direct DLL calls and convenience methods for common AutoHotkey actions.
