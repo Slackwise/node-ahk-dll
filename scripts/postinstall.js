@@ -8,12 +8,12 @@ const binDir = path.resolve(__dirname, '../bin');
 const dllPath = path.join(binDir, 'AutoHotkey.dll');
 
 if (process.platform !== 'win32') {
-  console.log('[ahk-dll-js] Skipping AutoHotkey.dll download: non-Windows OS detected.');
+  console.log('[node-ahk-dll] Skipping AutoHotkey.dll download: non-Windows OS detected.');
   process.exit(0);
 }
 
 if (fs.existsSync(dllPath)) {
-  console.log('[ahk-dll-js] AutoHotkey.dll already present.');
+  console.log('[node-ahk-dll] AutoHotkey.dll already present.');
   process.exit(0);
 }
 
@@ -22,7 +22,7 @@ fs.mkdirSync(binDir, { recursive: true });
 const archFolder = process.arch === 'ia32' ? 'Win32w' : 'x64w';
 const DLL_URL = process.env.AHK_DLL_URL || `https://raw.githubusercontent.com/HotKeyIt/v2/master/${archFolder}/AutoHotkey.dll`;
 
-console.log(`[ahk-dll-js] Downloading AutoHotkey.dll (${archFolder}) from ${DLL_URL}...`);
+console.log(`[node-ahk-dll] Downloading AutoHotkey.dll (${archFolder}) from ${DLL_URL}...`);
 
 function download(url, dest) {
   return new Promise((resolve, reject) => {
@@ -49,10 +49,15 @@ function download(url, dest) {
 
 download(DLL_URL, dllPath)
   .then(() => {
-    console.log('[ahk-dll-js] AutoHotkey.dll downloaded successfully.');
+    console.log('[node-ahk-dll] AutoHotkey.dll downloaded successfully.');
   })
   .catch((err) => {
-    console.error('[ahk-dll-js] Failed to download AutoHotkey.dll:', err.message);
-    console.error('[ahk-dll-js] You can manually place AutoHotkey.dll in bin/ or set AHK_DLL_PATH.');
-    process.exit(0);
+    console.error('[node-ahk-dll] Failed to download AutoHotkey.dll:', err.message);
+    console.error('[node-ahk-dll] You can manually place AutoHotkey.dll in bin/ or set AHK_DLL_PATH.');
+    try {
+      fs.rmSync(dllPath, { force: true });
+    } catch (cleanupError) {
+      console.error('[node-ahk-dll] Failed to remove the incomplete DLL download:', cleanupError.message);
+    }
+    process.exitCode = 1;
   });

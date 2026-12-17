@@ -1,0 +1,23 @@
+# Repository guide
+
+## Project shape
+
+- This is an ES-module Node.js package. The public entry point is `src/index.js`.
+- `src/index.js` loads `AutoHotkey.dll` with Koffi and starts the AHK engine
+  during import.
+- `scripts/postinstall.js` downloads the DLL on Windows. Do not treat a
+  successful npm installation on a non-Windows host as proof that the module
+  can run there.
+- `bin/AutoHotkey.dll` is generated/provided native code and is not committed.
+
+## Changes and validation
+
+- Keep the documented API and package metadata synchronized with exports in
+  `src/index.js`.
+- Preserve the license declared in `LICENSE`; package metadata must not claim a
+  different license.
+- Do not silently hide DLL download or native loading failures.
+- For documentation or metadata edits, check the package contents with
+  `npm pack --dry-run --json`.
+- For JavaScript changes, run `node --check` on the changed file. Runtime tests
+  require a supported Windows host and a compatible AutoHotkey.dll.

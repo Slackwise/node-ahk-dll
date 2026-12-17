@@ -1,9 +1,23 @@
 {
-  "name": "ahk-dll-js",
+  "name": "node-ahk-dll",
   "version": "1.0.0",
-  "description": "Zero-parsing AutoHotkey.dll (AutoHotkey_H v2) wrapper for Node.js using Koffi",
+  "description": "Node.js FFI wrapper for AutoHotkey_H v2 AutoHotkey.dll on Windows",
   "type": "module",
   "main": "src/index.js",
+  "exports": "./src/index.js",
+  "files": [
+    "bin/",
+    "scripts/postinstall.js",
+    "src/"
+  ],
+  "keywords": [
+    "autohotkey",
+    "ahk",
+    "dll",
+    "ffi",
+    "koffi",
+    "windows"
+  ],
   "scripts": {
     "postinstall": "node scripts/postinstall.js"
   },
@@ -13,5 +27,5 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "license": "MIT"
+  "license": "CC-BY-NC-4.0"
 }
