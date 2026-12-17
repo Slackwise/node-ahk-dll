@@ -306,7 +306,7 @@ export const AHK = {
  * Convenience namespace for operations implemented by short AutoHotkey scripts.
  * These methods are script wrappers, not direct DLL exports.
  */
-export const AHKScript = {
+export const ScriptedUtilities = {
   clipboard: {
     get() {
       return String(ahkGetVar('A_Clipboard', 0) ?? '');

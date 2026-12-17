@@ -51,7 +51,7 @@ export interface AHK {
 
 export const AHK: AHK;
 
-export interface AHKScript {
+export interface ScriptedUtilities {
   clipboard: {
     get(): string;
     set(text: string): void;
@@ -111,4 +111,4 @@ export interface AHKScript {
   download(url: string, destination: string): void;
 }
 
-export const AHKScript: AHKScript;
+export const ScriptedUtilities: ScriptedUtilities;

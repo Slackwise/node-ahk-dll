@@ -5,7 +5,7 @@
 - This is an ES-module Node.js package. The public entry point is `src/index.js`.
 - `src/index.js` loads `AutoHotkey.dll` with Koffi and starts the AHK engine
   during import.
-- `AHK` contains direct DLL/convenience operations. `AHKScript` contains
+- `AHK` contains direct DLL/convenience operations. `ScriptedUtilities` contains
   convenience wrappers implemented through short `ahkExec` calls and must remain
   clearly documented as script-based rather than direct native exports.
 - `scripts/postinstall.js` downloads the DLL on Windows. Do not treat a

@@ -129,17 +129,17 @@ one; it does not make every export safe or portable across DLL builds.
 ### AHK language convenience wrappers
 
 For common operations implemented by AutoHotkey rather than exported DLL
-functions, import the optional `AHKScript` namespace:
+functions, import the optional `ScriptedUtilities` namespace:
 
 ```js
-import { AHKScript } from 'node-ahk-dll';
+import { ScriptedUtilities } from 'node-ahk-dll';
 
-AHKScript.clipboard.set('Copied by Node.js');
-const text = AHKScript.clipboard.get();
+ScriptedUtilities.clipboard.set('Copied by Node.js');
+const text = ScriptedUtilities.clipboard.get();
 
-AHKScript.file.append('C:\\temp\\node-ahk.log', 'done\n');
-AHKScript.process.run('notepad.exe');
-AHKScript.registry.write(
+ScriptedUtilities.file.append('C:\\temp\\node-ahk.log', 'done\n');
+ScriptedUtilities.process.run('notepad.exe');
+ScriptedUtilities.registry.write(
   'HKCU\\Software\\Example',
   'Enabled',
   '1',
@@ -147,7 +147,7 @@ AHKScript.registry.write(
 );
 ```
 
-`AHKScript` is a compatibility convenience layer. Every operation is executed
+`ScriptedUtilities` is a compatibility convenience layer. Every operation is executed
 through a short AutoHotkey script and is therefore distinct from a direct DLL
 export call such as `AHK.bind()`. The namespace includes:
 
@@ -165,7 +165,7 @@ export call such as `AHK.bind()`. The namespace includes:
 - Downloads
 
 Use `AHK.exec()` for the full AutoHotkey language when an operation is not
-covered by `AHKScript`.
+covered by `ScriptedUtilities`.
 
 ## Limitations
 
