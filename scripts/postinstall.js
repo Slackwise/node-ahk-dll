@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import https from 'node:https';
 import { fileURLToPath } from 'node:url';
+import { downloadDll, getBuild } from './download-dll.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const binDir = path.resolve(__dirname, '../bin');
@@ -19,45 +19,17 @@ if (fs.existsSync(dllPath)) {
 
 fs.mkdirSync(binDir, { recursive: true });
 
-const archFolder = process.arch === 'ia32' ? 'Win32w' : 'x64w';
-const DLL_URL = process.env.AHK_DLL_URL || `https://raw.githubusercontent.com/HotKeyIt/ahkdll-v2-release/master/${archFolder}/AutoHotkey.dll`;
+const build = getBuild(process.arch);
+const dllUrl = process.env.AHK_DLL_URL || build.url;
 
-console.log(`[node-ahk-dll] Downloading AutoHotkey.dll (${archFolder}) from ${DLL_URL}...`);
+console.log(`[node-ahk-dll] Downloading AutoHotkey.dll (${build.folder}) from ${dllUrl}...`);
 
-function download(url, dest) {
-  return new Promise((resolve, reject) => {
-    const req = https.get(url, (res) => {
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        return resolve(download(res.headers.location, dest));
-      }
-      if (res.statusCode !== 200) {
-        return reject(new Error(`HTTP ${res.statusCode} when downloading ${url}`));
-      }
-      const file = fs.createWriteStream(dest);
-      res.pipe(file);
-      file.on('finish', () => {
-        file.close(() => resolve());
-      });
-      file.on('error', (err) => {
-        fs.unlink(dest, () => {});
-        reject(err);
-      });
-    });
-    req.on('error', reject);
-  });
-}
-
-download(DLL_URL, dllPath)
+downloadDll(dllUrl, dllPath, build.sha256)
   .then(() => {
     console.log('[node-ahk-dll] AutoHotkey.dll downloaded successfully.');
   })
   .catch((err) => {
     console.error('[node-ahk-dll] Failed to download AutoHotkey.dll:', err.message);
     console.error('[node-ahk-dll] You can manually place AutoHotkey.dll in bin/ or set AHK_DLL_PATH.');
-    try {
-      fs.rmSync(dllPath, { force: true });
-    } catch (cleanupError) {
-      console.error('[node-ahk-dll] Failed to remove the incomplete DLL download:', cleanupError.message);
-    }
     process.exitCode = 1;
   });

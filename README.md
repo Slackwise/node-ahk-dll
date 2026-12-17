@@ -11,9 +11,21 @@ from Node.js. It uses [Koffi](https://koffi.dev/) for native FFI and provides
 both direct DLL calls and convenience methods for common AutoHotkey actions.
 
 The package is intended for Windows. On Windows, its install script downloads
-the DLL for the current process architecture from the AutoHotkey_H `ahkdll-v2-release` GitHub repository. The download currently
-tracks that repository's `master` branch; it is not pinned to a commit or
-verified by checksum.
+the DLL for the current process architecture from the AutoHotkey_H
+`ahkdll-v2-release` GitHub repository at commit
+`3eb870c10f62fd952c9febaae259699eab4a5cfe`. Downloads are checked against
+the following pinned SHA-256 values before installation:
+
+| Architecture | SHA-256 |
+| --- | --- |
+| x86 | `54225a9055378ac689f7bf0f8697430cb977722885334046a3e24faf6b212f0d` |
+| x64 | `56f130c7f4bbb3c052bafd62e09d4affba90aeec2cc5861a2786871038f05ff0` |
+
+**Runtime compatibility warning:** the pinned x64 DLL does not export
+`ahktextdll` or `ahkTerminate`, which the current entry point requires.
+Importing the package with this DLL fails; the pinned download is not yet a
+verified working runtime. Use a compatible DLL supplied through
+`AHK_DLL_PATH` until the wrapper or DLL build is corrected.
 
 ## Requirements
 
@@ -52,8 +64,11 @@ At runtime, DLL lookup checks these locations in order:
 2. The package's `bin/AutoHotkey.dll`.
 3. `C:\Program Files\AutoHotkey\v2\AutoHotkey.dll`.
 
-The postinstall download URL can be overridden with `AHK_DLL_URL`. The supplied
-DLL is native executable code; only use a DLL from a source you trust.
+The postinstall download URL can be overridden with `AHK_DLL_URL`; the
+download must still match the pinned hash for the current architecture.
+Existing files in `bin/`, DLLs supplied through `AHK_DLL_PATH`, and the system
+fallback are not checksum-verified by the package. A DLL is native executable
+code; only use one from a source you trust.
 
 ## Quick start
 
@@ -211,9 +226,10 @@ from `node_modules/node-ahk-dll`.
 - This package currently targets Windows x64 and 32-bit x86 only.
 - The engine starts when the module is imported; this package does not expose
   configuration for startup arguments or a custom AutoHotkey script.
-- The automatic DLL download follows an upstream moving branch and has no
-  checksum verification. For reproducible deployments, provide and manage a
-  reviewed DLL yourself with `AHK_DLL_PATH`.
+- The automatic DLL download is pinned and checksum-verified. A manually
+  supplied DLL is not verified by the package.
+- Koffi 3 uses BigInt values for pointers. Callers using `AHK.bind()` must
+  account for this when passing native pointers.
 - AutoHotkey.dll is a separate third-party component. Its licensing and
   redistribution terms are not changed by this package's license.
 
