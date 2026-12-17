@@ -91,81 +91,183 @@ const setCallbackPtr = ahk.func('__cdecl', 'ahkFunction', 'intptr_t', ['str16', 
 setCallbackPtr('_SetCallback', nativeCallback);
 
 export const AHK = {
-  // Bind any exported function using its Koffi return and argument types.
+  /**
+   * Bind an exported DLL function using Koffi C type names.
+   * @template TResult
+   * @template {unknown[]} TArguments
+   * @param {string} name Exported DLL function name.
+   * @param {string} returnType Koffi C return type.
+   * @param {readonly string[]} argumentTypes Koffi C argument types.
+   * @returns {(...args: TArguments) => TResult} Native callable.
+   */
   bind(name, returnType, argumentTypes) {
     return ahk.func('__cdecl', name, returnType, argumentTypes);
   },
 
-  // Raw execution fallback
+  /**
+   * Execute an AutoHotkey script through ahkExec.
+   * @param {string} code AutoHotkey script text.
+   * @returns {number | bigint} Native ahkExec result.
+   */
   exec(code) {
     return ahkExec(code);
   },
 
-  // Direct call to any pre-compiled AHK function
+  /**
+   * Call a pre-compiled or registered AutoHotkey function synchronously.
+   * @param {string} fnName AutoHotkey function name.
+   * @param {unknown} [p1=''] First argument.
+   * @param {unknown} [p2=''] Second argument.
+   * @param {unknown} [p3=''] Third argument.
+   * @param {unknown} [p4=''] Fourth argument.
+   * @param {unknown} [p5=''] Fifth argument.
+   * @returns {string | null} DLL function result.
+   */
   call(fnName, p1 = '', p2 = '', p3 = '', p4 = '', p5 = '') {
     return ahkFunction(fnName, String(p1), String(p2), String(p3), String(p4), String(p5));
   },
 
+  /**
+   * Post a call to a pre-compiled or registered AutoHotkey function.
+   * @param {string} fnName AutoHotkey function name.
+   * @param {unknown} [p1=''] First argument.
+   * @param {unknown} [p2=''] Second argument.
+   * @param {unknown} [p3=''] Third argument.
+   * @param {unknown} [p4=''] Fourth argument.
+   * @param {unknown} [p5=''] Fifth argument.
+   * @returns {number | bigint} Native ahkPostFunction result.
+   */
   post(fnName, p1 = '', p2 = '', p3 = '', p4 = '', p5 = '') {
     return ahkPostFunction(fnName, String(p1), String(p2), String(p3), String(p4), String(p5));
   },
 
-  // Input Simulation
+  /**
+   * Send keystrokes using AutoHotkey Send.
+   * @param {string} keys Keystroke sequence.
+   * @returns {void}
+   */
   send(keys) {
     ahkFunction('_Send', String(keys), '', '', '', '');
   },
 
+  /**
+   * Send keystrokes using AutoHotkey SendInput.
+   * @param {string} keys Keystroke sequence.
+   * @returns {void}
+   */
   sendInput(keys) {
     ahkFunction('_SendInput', String(keys), '', '', '', '');
   },
 
+  /**
+   * Click at screen coordinates.
+   * @param {number} x Horizontal screen coordinate.
+   * @param {number} y Vertical screen coordinate.
+   * @param {string} [btn='Left'] Mouse button or Click options.
+   * @returns {void}
+   */
   click(x, y, btn = 'Left') {
     ahkFunction('_Click', String(x), String(y), btn, '', '');
   },
 
+  /**
+   * Move the mouse pointer.
+   * @param {number} x Horizontal screen coordinate.
+   * @param {number} y Vertical screen coordinate.
+   * @param {number} [speed=0] Movement speed.
+   * @returns {void}
+   */
   mouseMove(x, y, speed = 0) {
     ahkFunction('_MouseMove', String(x), String(y), String(speed), '', '');
   },
 
-  // Window Management
+  /**
+   * Activate a matching window.
+   * @param {string} title Window title or title criteria.
+   * @returns {void}
+   */
   winActivate(title) {
     ahkFunction('_WinActivate', title, '', '', '', '');
   },
 
+  /**
+   * Wait for a matching window to become active.
+   * @param {string} title Window title or title criteria.
+   * @param {number} [timeout=3] Timeout in seconds.
+   * @returns {boolean} Whether the window became active.
+   */
   winWaitActive(title, timeout = 3) {
     return ahkFunction('_WinWaitActive', title, String(timeout), '', '', '') !== '0';
   },
 
+  /**
+   * Close a matching window.
+   * @param {string} title Window title or title criteria.
+   * @returns {void}
+   */
   winClose(title) {
     ahkFunction('_WinClose', title, '', '', '', '');
   },
 
+  /**
+   * Move and resize a matching window.
+   * @param {string} title Window title or title criteria.
+   * @param {number} x X coordinate.
+   * @param {number} y Y coordinate.
+   * @param {number} width Window width.
+   * @param {number} height Window height.
+   * @returns {void}
+   */
   winMove(title, x, y, width, height) {
     ahkFunction('_WinMove', title, String(x), String(y), String(width), String(height));
   },
 
+  /**
+   * Check whether a matching window exists.
+   * @param {string} title Window title or title criteria.
+   * @returns {boolean} Whether the window exists.
+   */
   winExist(title) {
     const hwnd = ahkFunction('_WinExist', title, '', '', '', '');
     return hwnd !== '0' && hwnd !== '';
   },
 
-  // Screen Inspection
+  /**
+   * Get the color of a screen pixel.
+   * @param {number} x Horizontal screen coordinate.
+   * @param {number} y Vertical screen coordinate.
+   * @returns {number} Numeric RGB color.
+   */
   pixelGetColor(x, y) {
     return Number(ahkFunction('_PixelGetColor', String(x), String(y), '', '', ''));
   },
 
-  // Audio Feedback
+  /**
+   * Play an audible beep.
+   * @param {number} [freq=750] Frequency in hertz.
+   * @param {number} [duration=150] Duration in milliseconds.
+   * @returns {void}
+   */
   beep(freq = 750, duration = 150) {
     ahkFunction('_Beep', String(freq), String(duration), '', '', '');
   },
 
-  // Global Hotkeys
+  /**
+   * Register a global hotkey callback.
+   * @param {string} combo AutoHotkey hotkey combination.
+   * @param {() => void} callback Function invoked when the hotkey is pressed.
+   * @returns {void}
+   */
   hotkey(combo, callback) {
     hotkeyMap.set(combo, callback);
     ahkFunction('_RegisterHotkey', combo, '', '', '', '');
   },
 
-  // Clean shutdown
+  /**
+   * Terminate the embedded AutoHotkey engine.
+   * @param {number} [timeout=1000] Timeout in milliseconds.
+   * @returns {number | bigint} Native ahkTerminate result.
+   */
   terminate(timeout = 1000) {
     return ahkTerminate(timeout);
   }

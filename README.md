@@ -96,6 +96,16 @@ Window titles use AutoHotkey's title matching behavior. The convenience methods
 mostly return `undefined`; only methods documented above as returning a value
 provide a JavaScript result.
 
+TypeScript declaration files and source JSDoc are included in the package.
+TypeScript consumers can import `AHK` normally:
+
+```ts
+import { AHK, type NativeCallable } from 'node-ahk-dll';
+
+const pause = AHK.bind<number, [string]>('ahkPause', 'int', ['str16']);
+pause('');
+```
+
 ### Binding other DLL exports
 
 `AHK.bind()` is the low-level escape hatch for DLL exports that do not have a

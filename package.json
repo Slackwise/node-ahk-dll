@@ -4,6 +4,7 @@
   "description": "Node.js FFI wrapper for AutoHotkey_H v2 AutoHotkey.dll on Windows",
   "type": "module",
   "main": "src/index.js",
+  "types": "src/index.d.ts",
   "exports": "./src/index.js",
   "files": [
     "bin/",
